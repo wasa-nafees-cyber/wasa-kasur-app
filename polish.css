@@ -1,0 +1,194 @@
+/* WASA polish: calm, professional motion. No layout changes. Disabled for users who prefer reduced motion. */
+@keyframes wFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes wFade{from{opacity:0}to{opacity:1}}
+@keyframes wPop{from{opacity:0;transform:scale(.97) translateY(6px)}to{opacity:1;transform:none}}
+@keyframes wShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes wRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes wRing{0%{box-shadow:0 0 0 0 rgba(26,86,219,.35)}100%{box-shadow:0 0 0 14px rgba(26,86,219,0)}}
+
+/* pages and cards */
+#content>*{animation:wFadeUp .35s cubic-bezier(.2,.7,.2,1) both}
+#content>*:nth-child(2){animation-delay:.04s}#content>*:nth-child(3){animation-delay:.08s}#content>*:nth-child(4){animation-delay:.12s}#content>*:nth-child(n+5){animation-delay:.16s}
+.view.active{animation:wFade .28s ease both}
+.card,.kpi,.stat,.tcard{transition:box-shadow .2s ease,transform .2s ease,border-color .2s ease}
+.kpi:hover,.stat:hover,.card.hoverable:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.08)}
+tbody tr{animation:wFade .3s ease both;transition:background-color .15s ease}
+tbody tr:nth-child(-n+14){animation-delay:calc(var(--i,0)*0s)}
+tbody tr:hover{background-color:rgba(26,86,219,.045)}
+
+/* buttons, inputs, nav */
+.btn{transition:background-color .15s ease,box-shadow .15s ease,transform .1s ease,border-color .15s ease}
+.btn:not(:disabled):hover{box-shadow:0 3px 10px rgba(15,23,42,.14)}
+.btn:not(:disabled):active{transform:scale(.97)}
+.input,select.input,textarea.input{transition:border-color .15s ease,box-shadow .15s ease}
+.input:focus{box-shadow:0 0 0 3px rgba(26,86,219,.16)}
+.sb-link{transition:background-color .18s ease,padding-left .18s ease,color .18s ease}
+.sb-link:hover{padding-left:calc(var(--sbpad,12px) + 3px)}
+.nav-tab{transition:color .18s ease,transform .15s ease}.nav-tab:active{transform:scale(.94)}
+.pill,.badge{transition:transform .2s ease}
+
+/* modals, toasts, lightbox */
+.modal-bg,.modal-backdrop{animation:wFade .18s ease both}
+.modal,.modal-box{animation:wPop .24s cubic-bezier(.2,.7,.2,1) both}
+#toast-box>*,.toast{animation:wFadeUp .3s ease both}
+#lightbox{animation:wFade .2s ease both}#lightbox img{animation:wPop .25s ease both}
+
+/* loading */
+.loading{animation:wFade .4s ease both}
+.skel{background:linear-gradient(90deg,#eef2f7 25%,#f8fafc 37%,#eef2f7 63%);background-size:200% 100%;animation:wShimmer 1.4s linear infinite;border-radius:8px;min-height:14px}
+
+/* map markers */
+.trk-dp,.leaflet-marker-icon{animation:wFade .4s ease both}
+.trk-dp span{transition:transform .2s ease}.trk-dp:hover span{transform:scale(1.1)}
+
+/* admin avatar */
+.sb-avatar{overflow:hidden;background-size:cover;background-position:center;cursor:pointer;transition:box-shadow .2s ease,transform .2s ease}
+.sb-avatar:hover{box-shadow:0 0 0 3px rgba(255,255,255,.28);transform:scale(1.06)}
+.pf-pic{width:84px;height:84px;border-radius:50%;background:#e2e8f0 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font:800 30px system-ui;color:#475569;border:3px solid #fff;box-shadow:0 2px 10px rgba(15,23,42,.2)}
+
+/* ===== VIP sign-in: admin console ===== */
+#login-view{position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 15% -10%,rgba(59,130,246,.35),transparent 60%),radial-gradient(900px 500px at 100% 110%,rgba(14,165,233,.22),transparent 60%),linear-gradient(135deg,#020617,#0B1736 45%,#16337a)!important}
+#login-view .login-card{position:relative;animation:wRise .6s cubic-bezier(.2,.7,.2,1) both;border:1px solid rgba(255,255,255,.5);box-shadow:0 30px 70px -18px rgba(0,0,0,.65),0 0 0 1px rgba(15,23,42,.04)}
+#login-view .login-card::before{content:"";position:absolute;left:32px;right:32px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#1A56DB,#38BDF8,#1A56DB)}
+#login-view .login-logo .drop{box-shadow:0 10px 24px -8px rgba(26,86,219,.7);animation:wRing 2.8s ease-out 1s 2}
+#login-view .login-logo h1{letter-spacing:-.02em}
+#login-view .btn-primary{padding-top:13px;padding-bottom:13px;letter-spacing:.01em;background:linear-gradient(135deg,#1A56DB,#1E40AF)}
+#login-view .btn-primary:not(:disabled):hover{box-shadow:0 8px 22px -6px rgba(26,86,219,.65)}
+#login-view .form-row label{font-weight:600}
+
+/* ===== VIP sign-in: officer app ===== */
+#view-login .auth-wrap{position:relative;background:linear-gradient(180deg,#F1F5FF 0%,#fff 38%)}
+#view-login .auth-head{animation:wRise .55s cubic-bezier(.2,.7,.2,1) both}
+#view-login .auth-head .ico{width:76px;height:76px;margin:0 auto 14px;border-radius:22px;background:linear-gradient(135deg,#1A56DB,#1E40AF);display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 14px 28px -10px rgba(26,86,219,.7);animation:wRing 2.8s ease-out 1s 2}
+#view-login form,#view-login .btn-outline{animation:wRise .6s .1s cubic-bezier(.2,.7,.2,1) both}
+#view-login .btn-primary{background:linear-gradient(135deg,#1A56DB,#1E40AF);padding-top:13px;padding-bottom:13px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* dropdowns (All forms / All zones / Download report ...) must open ABOVE maps */
+details.msel[open]{z-index:3000}
+.msel-box{z-index:3000!important}
+.toolbar{position:relative;z-index:1100}
+.dl-menu,.dd-menu,.menu-pop{z-index:3000!important}
+.leaflet-container{z-index:0}
+
+/* officer tracking list: scrolls on its own, selected officer is marked */
+#trk-list.trk-scroll{max-height:560px;overflow-y:auto;padding-right:4px}
+#trk-list .list-item{transition:background-color .15s ease,border-color .15s ease;border-left:4px solid transparent}
+#trk-list .list-item.sel{background:#EDE9FE;border-left-color:#7C3AED;font-weight:600}
+.amenu.open{z-index:3000}
+.amenu-box{z-index:3000!important}
+
+/* ======================================================================
+   V14 - one consistent, quiet "government-grade" look for every page.
+   Navy sidebar, white bordered cards, small uppercase labels, mint numbers on dark bands.
+   ====================================================================== */
+:root{--navy:#0F2A3A;--navy2:#16384C;--mint:#6EE7C8;--ink:#0F172A;--r-card:14px}
+
+/* maps never paint over dropdowns: each map lives in its own stacking layer */
+.map,.leaflet-container{position:relative;z-index:0;isolation:isolate}
+
+/* sidebar */
+.sidebar{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#E6EEF3;border-right:0}
+.sb-brand{border-bottom:1px solid rgba(255,255,255,.08)}.sb-brand h2{color:#fff;letter-spacing:.01em}.sb-brand span{color:#8FB3C4}
+.sb-brand .logo{background:linear-gradient(135deg,#14B8A6,#0E7490);box-shadow:0 6px 14px -6px rgba(20,184,166,.7)}
+.sb-label{color:#7FA3B4;letter-spacing:.12em}
+.sb-link{color:#D3E2EA;border-radius:9px;padding:10px 12px}
+.sb-link:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-link.active{background:rgba(110,231,200,.13);color:#fff;box-shadow:inset 3px 0 0 var(--mint)}
+.sb-foot{border-top:1px solid rgba(255,255,255,.08)}.sb-user .n{color:#fff}.sb-user .r{color:#8FB3C4}.btn-ghost{color:#9FC0CF}.btn-ghost:hover{color:#fff}
+
+/* top bar and page body */
+.topbar{background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line);padding:14px 22px}
+.topbar-title{font-size:1.08rem;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.content{padding:22px 24px 48px;max-width:1500px}
+@media(max-width:900px){.content{padding:14px 12px 44px}.topbar{padding:10px 12px}}
+
+/* cards, boxes, tables */
+.card{border:1px solid var(--line);border-radius:var(--r-card);padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{font-size:.95rem;font-weight:700;letter-spacing:-.005em;color:var(--ink)}
+.card h4{font-weight:700;color:var(--ink)}
+.kpi{position:relative;border:1px solid var(--line);border-radius:var(--r-card);padding:16px 16px 14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#14B8A6,#0E7490)}
+.kpi .l{font-size:.68rem;letter-spacing:.09em;color:#64748B;font-weight:700}
+.kpi .v{font-size:1.65rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.grid{gap:14px}
+.tbl-wrap{border-radius:12px;border:1px solid var(--line)}
+th{background:#F5F8FA;color:#5B6B7A;font-size:.68rem;letter-spacing:.07em;font-weight:700;border-bottom:1px solid var(--line)}
+td{border-top:1px solid #EEF2F5;font-variant-numeric:tabular-nums}
+tbody tr:hover{background-color:#F6FAFB}
+.badge{letter-spacing:.02em}
+
+/* inputs and buttons: same height everywhere */
+.input,select.input{height:40px;padding:0 12px;border:1px solid #D5DEE5;border-radius:10px;background:#fff;font-size:.86rem}
+textarea.input{height:auto;padding:10px 12px}
+.input:focus{border-color:#14B8A6;box-shadow:0 0 0 3px rgba(20,184,166,.18)}
+.btn{height:40px;border-radius:10px;padding:0 16px;font-weight:600;letter-spacing:.005em}
+.btn-sm{height:34px;padding:0 12px}.btn-xs{height:28px;padding:0 9px}
+.btn-outline{border:1px solid #D5DEE5;color:#334155}.btn-outline:hover{border-color:#14B8A6;color:#0F766E;background:#F4FBFA}
+.btn-primary{box-shadow:0 1px 2px rgba(15,23,42,.18)}
+
+/* filter bar: compact chips in one tidy row (wraps on phones) */
+.toolbar{gap:8px;align-items:center}
+details.msel summary{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid #D5DEE5;border-radius:10px;background:#fff;color:#334155;font-size:.85rem;font-weight:500;max-width:210px;overflow:hidden;text-overflow:ellipsis;transition:border-color .15s,background .15s,box-shadow .15s}
+details.msel summary::-webkit-details-marker{display:none}
+details.msel summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid #7B8A97;border-bottom:2px solid #7B8A97;transform:rotate(45deg) translateY(-2px);flex:none}
+details.msel summary:hover{border-color:#14B8A6}
+details.msel[open] summary{border-color:#14B8A6;box-shadow:0 0 0 3px rgba(20,184,166,.16)}
+details.msel.on summary{background:#E8F7F4;border-color:#5FCFBF;color:#0B5F55;font-weight:600}
+details.msel.on summary::after{border-color:#0B5F55}
+.toolbar .input{min-width:120px}
+@media(max-width:700px){.toolbar{gap:6px}details.msel summary,.toolbar .input{height:44px}details.msel summary{max-width:46vw}}
+
+/* the dropdown itself: floats above everything (moved to <body> by admin7.js) */
+.msel-box.pop{position:fixed;z-index:100000!important;background:#fff;border:1px solid #D5DEE5;border-radius:12px;padding:8px;overflow:auto;box-shadow:0 18px 44px -10px rgba(15,23,42,.35);animation:wPop .16s ease both}
+.msel-box.pop label{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:.88rem}
+.msel-box.pop label:hover{background:#F1F7F9}
+.msel-box.pop input[type=checkbox]{width:18px;height:18px;accent-color:#0E9F8E;flex:none}
+.msel-box.pop .input{height:38px;margin-bottom:6px}
+.msel-box.pop.sheet{left:0;right:0;bottom:0;top:auto;width:auto;max-height:76vh;border-radius:18px 18px 0 0;border:0;padding:6px 12px calc(14px + env(safe-area-inset-bottom));animation:wSheet .22s cubic-bezier(.2,.8,.2,1) both}
+.msel-box.pop.sheet label{padding:13px 10px;font-size:.95rem;border-bottom:1px solid #F0F4F6}
+.ms-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 4px 10px;margin-bottom:4px;border-bottom:1px solid #EEF2F5}
+.ms-head b{font-size:1rem}
+.ms-backdrop{position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.45);animation:wFade .18s ease both}
+body.ms-lock{overflow:hidden}
+@keyframes wSheet{from{transform:translateY(100%)}to{transform:none}}
+
+/* small action menus (Download report etc.) */
+.amenu-box{z-index:100000!important}
+
+/* targets preview strip */
+.tg-prev{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;background:var(--navy);color:#CFE3EC;border-radius:12px;padding:12px 16px;margin:6px 0 12px}
+.tg-prev[hidden]{display:none}
+.tg-prev div{display:flex;flex-direction:column;gap:2px}.tg-prev span{font-size:.65rem;letter-spacing:.09em;text-transform:uppercase;color:#8FB3C4}
+.tg-prev b{color:var(--mint);font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+.tg-prev .muted{color:#9FC0CF}
+
+/* settings / page tabs */
+.settabs{background:#EEF3F6;border-radius:12px;padding:4px}
+.settabs button{border-radius:9px;font-weight:600;padding:8px 14px}
+.settabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+
+/* dark theme keeps the same structure */
+:root[data-theme="dark"] .topbar{background:rgba(15,23,42,.9)}
+:root[data-theme="dark"] .msel-box.pop,:root[data-theme="dark"] .ms-head{background:#162331;border-color:#27384A}
+:root[data-theme="dark"] details.msel summary,:root[data-theme="dark"] .input{background:#162331;border-color:#27384A;color:#E2E8F0}
+:root[data-theme="dark"] details.msel.on summary{background:#103B38;border-color:#1F8C80;color:#A7F3E3}
+:root[data-theme="dark"] th{background:#162331;color:#9FB3C4}
+:root[data-theme="dark"] .kpi .v,:root[data-theme="dark"] .card h3,:root[data-theme="dark"] .topbar-title{color:#F1F5F9}
+
+@media (prefers-reduced-motion:reduce){.msel-box.pop,.msel-box.pop.sheet,.ms-backdrop{animation:none}}
+
+/* Officer tracking panel */
+.rt-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:8px 0}
+.rt-stat{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:10px 12px}
+.rt-stat span{display:block;font-size:12px;color:#64748B}.rt-stat b{font-size:15px;color:#0F172A}
+.rt-tl{max-height:300px;overflow:auto;border-left:2px solid #E2E8F0;margin-left:6px;padding-left:14px}
+.rt-ev{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;position:relative}
+.rt-ev i{position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #CBD5E1}
+.rt-ev b{display:block;font-size:14px}.rt-ev small{color:#64748B}
+/* Menus never run off the screen; on phones they open as a bottom sheet above everything */
+.toolbar{flex-wrap:wrap}
+.amenu-box{max-width:min(92vw,320px);max-height:70vh;overflow:auto}
+@media (max-width:640px){.amenu.open .amenu-box{position:fixed!important;left:12px!important;right:12px!important;top:auto!important;bottom:12px!important;max-width:none;border-radius:14px;box-shadow:0 -8px 30px rgba(15,23,42,.3);padding:8px}
+.amenu.open .amenu-box a{padding:14px 12px;font-size:15px}}
