@@ -1,0 +1,171 @@
+/* ============================================================================
+   WASA design system v2 - "enterprise SaaS" look (calm neutrals, one accent, hairline borders, flat solid buttons).
+   Presentation layer only: loaded LAST, changes no markup, no script, no API. The accent colour still follows the
+   user's accent choice (--p50..--p700) and Dark mode keeps its own palette (this file only re-colours the light theme).
+
+   Scale   : text 12 / 13 / 14 / 16 / 20 / 24 px   - spacing 4 / 8 / 12 / 16 / 20 / 24 / 32 px
+   Radius  : 6 px (controls) - 8 px (cards) - 12 px (modals)         Control height: 32 (sm) / 36 (md)
+   Borders : 1 px hairlines, one shadow level for cards, one for popups
+   ========================================================================== */
+:root{
+  --ink:#0A2540; --ink-2:#425466; --ink-3:#697386;            /* text hierarchy */
+  --hair:#E3E8EE; --hair-2:#D5DBE1; --wash:#F6F9FC;           /* borders, subtle fill */
+  --r-sm:6px; --r-md:6px; --r-lg:8px; --r-xl:12px;
+  --sh-card:0 1px 2px rgba(10,37,64,.04);
+  --sh-pop:0 8px 24px -6px rgba(10,37,64,.16),0 2px 6px rgba(10,37,64,.06);
+  --sh-btn:0 1px 1px rgba(10,37,64,.06);
+  --ctl:36px; --ctl-sm:30px;
+  --ring:0 0 0 3px color-mix(in srgb,var(--p500) 22%,transparent);
+}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-size:14px;line-height:1.5;font-feature-settings:"cv11","ss01";overflow-x:clip}
+:root:not([data-theme="dark"]) body{background:var(--wash);color:var(--ink)}
+:root:not([data-theme="dark"]){--bg:var(--wash);--line:var(--hair);--g900:var(--ink);--g700:var(--ink-2);--g500:var(--ink-3);--hover:#EEF2F6;--g50:#F6F9FC;--g100:#EEF2F6;--g200:var(--hair)}
+
+/* ---- navigation: calm solid navy rail (brand colour from polish.css), flat links ---- */
+.sidebar{width:248px;background:var(--navy,#0B2A4A);background-image:none}
+.main{margin-left:248px}
+.sb-brand{padding:16px 16px 14px;gap:10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sb-brand .logo{width:32px;height:32px;border-radius:8px;box-shadow:none;font-size:15px}
+.sb-brand h2{font-size:14px;font-weight:600;letter-spacing:-.005em;color:#fff}
+.sb-brand span{font-size:12px;color:rgba(255,255,255,.55)}
+.sb-nav{padding:8px 10px 12px}
+.sb-label{font-size:11px;font-weight:600;letter-spacing:.06em;padding:16px 10px 6px;color:rgba(255,255,255,.42)}
+.sb-link,.sb-link:hover{padding:0 10px}
+.sb-link{height:34px;gap:10px;border-radius:var(--r-sm);font-size:13px;font-weight:500;color:#C9D7E2;margin-bottom:2px;transition:background .12s,color .12s}
+.sb-link i{width:16px;font-size:14px;color:rgba(255,255,255,.55);transition:color .12s}
+.sb-link:hover{background:rgba(255,255,255,.07);color:#fff}
+.sb-link:hover i{color:#fff}
+.sb-link.active{background:rgba(255,255,255,.12);color:#fff;font-weight:600;box-shadow:none}
+.sb-link.active i{color:var(--mint,#6EE7C8)}
+.sb-foot{padding:12px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.sb-avatar{width:30px;height:30px;font-size:12px}
+.sb-user .n{font-size:13px;font-weight:600;color:#fff}.sb-user .r{font-size:12px;color:rgba(255,255,255,.55)}
+.pill{font-size:11px;padding:1px 6px;font-weight:600}
+
+/* ---- header ---- */
+.topbar{padding:0 24px;height:56px;box-shadow:none}
+.topbar-title{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.content{padding:24px 24px 48px;max-width:1600px}
+
+/* ---- buttons: flat, solid, 36 / 30 px ---- */
+.btn{height:var(--ctl);padding:0 14px;font-size:13px;font-weight:600;border-radius:var(--r-sm);border:1px solid transparent;gap:6px;letter-spacing:0;transition:background .12s,border-color .12s,box-shadow .12s,opacity .12s;white-space:nowrap}
+.btn-sm{height:var(--ctl-sm);padding:0 11px;font-size:12.5px}
+.btn-xs{height:24px;padding:0 8px;font-size:12px}
+.btn:focus-visible{outline:none;box-shadow:var(--ring)}
+.btn-primary{background:var(--p500);border-color:var(--p500);color:#fff;box-shadow:var(--sh-btn);background-image:none}
+.btn-primary:hover:not(:disabled){background:var(--p600);border-color:var(--p600)}
+.btn-success{background:var(--s500);border-color:var(--s500);box-shadow:var(--sh-btn)}.btn-success:hover:not(:disabled){background:var(--s600);border-color:var(--s600)}
+.btn-danger{border-color:transparent;box-shadow:var(--sh-btn)}
+.btn-warning{box-shadow:var(--sh-btn)}
+.btn-outline{background:var(--card);border:1px solid var(--hair-2);color:var(--ink);box-shadow:var(--sh-btn)}
+.btn-outline:hover:not(:disabled){background:var(--hover);border-color:var(--hair-2);color:var(--ink)}
+.btn-ghost{border-radius:var(--r-sm)}.btn-ghost:hover{background:var(--hover)}
+.btn:disabled{opacity:.5}
+
+/* ---- forms ---- */
+.form-row label,label.lbl{font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-2);margin-bottom:6px}
+.input,input.input,select.input,textarea.input{height:var(--ctl);padding:0 12px;font-size:14px;border:1px solid var(--hair-2);border-radius:var(--r-sm);box-shadow:var(--sh-btn);transition:border-color .12s,box-shadow .12s}
+textarea.input{height:auto;padding:8px 12px;min-height:72px}
+.input:hover{border-color:#C1C9D2}
+.input:focus,.input:focus-visible{border-color:var(--p500);box-shadow:var(--ring);background:var(--card)}
+.input::placeholder{color:#8792A2}
+.input:disabled{background:var(--wash);color:var(--ink-3);box-shadow:none}
+.toolbar{gap:8px;margin-bottom:16px}.toolbar .input{min-width:140px}
+details.msel summary{height:var(--ctl);display:flex;align-items:center;padding:0 12px;border:1px solid var(--hair-2);border-radius:var(--r-sm);box-shadow:var(--sh-btn);font-size:13px;font-weight:500;color:var(--ink)}
+details.msel summary:hover{background:var(--hover)}
+details.msel[open] summary{border-color:var(--p500);box-shadow:var(--ring)}
+.msel-box{border:1px solid var(--hair);border-radius:var(--r-lg);box-shadow:var(--sh-pop);padding:6px;z-index:500}
+.msel-box label{padding:6px 8px;border-radius:var(--r-sm);font-size:13px}.msel-box label:hover{background:var(--hover)}
+.amenu-box{border-radius:var(--r-lg);box-shadow:var(--sh-pop);border-color:var(--hair);z-index:500}
+
+/* labelled fields inside cards */
+#content .card label:has(>input.input),#content .card label:has(>select.input),#content .card label:has(>textarea.input){display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2)}
+
+/* ---- cards & data ---- */
+.card,.kpi,.tbl-wrap,.list-item,.topbar{border-color:var(--hair)}
+.card{border-radius:var(--r-lg);padding:20px;margin-bottom:16px;box-shadow:var(--sh-card)}
+.card h3{font-size:15px;font-weight:600;letter-spacing:-.005em;margin-bottom:6px;color:var(--ink)}
+.card h4{font-size:13px;font-weight:600;color:var(--ink)}
+.muted{font-size:13px;color:var(--ink-3)}
+.grid{gap:16px}
+.kpi{border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--sh-card)}
+.kpi .l{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--ink-3)}
+.kpi .v{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25;margin-top:4px}
+.badge{border-radius:4px;padding:2px 8px;font-size:12px;font-weight:600}
+.chip{border:1px solid var(--hair-2);border-radius:var(--r-sm);padding:5px 12px;font-size:12.5px;font-weight:500;box-shadow:var(--sh-btn)}
+.chip.on,.chip.active{background:var(--p50);border-color:var(--p500);color:var(--p600)}
+.list-item{border-radius:var(--r-lg);padding:12px 14px}.list-item:hover{background:var(--hover)}
+.kv{padding:8px 0;font-size:13px}.kv b{font-weight:500}
+.empty{padding:48px 16px;color:var(--ink-3)}
+
+/* ---- tables: quiet header, hairline rows, tabular numbers ---- */
+.tbl-wrap{border-radius:var(--r-lg);box-shadow:var(--sh-card)}
+table{font-size:13px;font-variant-numeric:tabular-nums}
+th{background:var(--wash);font-size:12px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-3);padding:10px 14px;border-bottom:1px solid var(--hair);white-space:nowrap}
+td{padding:11px 14px;border-top:1px solid var(--hair);color:var(--ink)}
+tbody tr:first-child td{border-top:0}
+tr.click:hover td,tbody tr:hover td{background:#FAFBFD}
+.pager{margin-top:14px;font-size:13px}
+
+/* ---- tabs (settings): underline style ---- */
+.settabs{background:transparent;padding:0;border-radius:0;border-bottom:1px solid var(--hair);gap:2px;margin-bottom:20px}
+.settabs button{border-radius:0;padding:10px 12px;margin-bottom:-1px;font-size:13px;font-weight:500;color:var(--ink-3);border-bottom:2px solid transparent;transition:color .12s}
+.settabs button:hover{color:var(--ink)}
+.settabs button.on{background:transparent;box-shadow:none;color:var(--p600);font-weight:600;border-bottom-color:var(--p500)}
+
+/* ---- overlays ---- */
+.modal-bg{background:rgba(10,37,64,.45)}
+.modal{border-radius:var(--r-xl);box-shadow:var(--sh-pop)}
+.modal-hd{padding:16px 20px;font-size:16px;font-weight:600}.modal-bd{padding:20px}
+#toast-box{top:16px;right:16px}
+.toast{border-radius:var(--r-lg);font-size:13px;font-weight:500;padding:11px 14px;box-shadow:var(--sh-pop);background:var(--ink)}
+#npanel{border-radius:var(--r-lg);box-shadow:var(--sh-pop);border-color:var(--hair)}
+.nbell{border-radius:var(--r-sm);border:1px solid var(--hair-2)}
+.prog{height:8px}
+
+/* ---- sign-in ---- */
+#login-view{background:var(--wash)}
+.login-card{border:1px solid var(--hair);border-radius:var(--r-xl);box-shadow:var(--sh-pop);padding:36px 32px}
+.login-logo .drop{background:var(--p500)!important;border-radius:14px;box-shadow:none}
+.login-logo h1{font-size:20px;font-weight:600;letter-spacing:-.015em}
+
+/* ---- maps & scrollbars ---- */
+.map{border-radius:var(--r-lg);border-color:var(--hair)}
+*{scrollbar-width:thin;scrollbar-color:#C1C9D2 transparent}
+
+/* ---- dark theme keeps its palette; only shape + ink tokens are shared ---- */
+:root[data-theme="dark"]{--ink:#E6EDF7;--ink-2:#B6C2D4;--ink-3:#8493A8;--hair:#263244;--hair-2:#334155;--wash:#0B1120;--hover:#1B2536;--sh-card:none}
+:root[data-theme="dark"] .toast{background:#1B2536;border:1px solid var(--hair)}
+:root[data-theme="dark"] #login-view{background:var(--wash)}
+:root[data-theme="dark"] th{background:#0F172A}
+:root[data-theme="dark"] tbody tr:hover td{background:#131C2E}
+
+/* ---- tablet / phone ---- */
+@media(max-width:900px){
+  .main{margin-left:0}.topbar{padding:0 14px}.content{padding:16px 14px 40px}
+  .card{padding:16px}.kpi .v{font-size:22px}
+  .toolbar{gap:8px}.toolbar .input{min-width:0;flex:1 1 140px}
+  .settabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.settabs::-webkit-scrollbar{display:none}.settabs button{white-space:nowrap}
+}
+@media(max-width:520px){
+  .btn{height:40px}.btn-sm{height:34px}.input,details.msel summary{height:40px}
+  .modal{border-radius:var(--r-xl) var(--r-xl) 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ===== V38 layering + small-screen rules (presentation only) ===== */
+/* maps keep their own stacking context so dropdowns, filter menus and modals are always above them */
+.leaflet-container { position: relative; z-index: 0; isolation: isolate; }
+.ms-pop, .ms-menu, .amenu-pop, .dd-menu, .popup-menu, [class*="-pop"]:not(.leaflet-popup):not(.leaflet-popup-content-wrapper) { z-index: 2000; }
+.modal-bg, .modal-backdrop, .overlay { z-index: 3000; }
+.toast-wrap, #toasts { z-index: 4000; }
+.tbl-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.toolbar { flex-wrap: wrap; }
+.toolbar > .input, .toolbar > select { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) { .toolbar > .input, .toolbar > select { flex: 1 1 140px; } .card { padding-left: 12px; padding-right: 12px; } }
+/* Field Activity list: wide table scrolls inside its own box instead of widening the page */
+#ac-body { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#content, #content > .card { min-width: 0; max-width: 100%; }
+.split-pane > * { min-width: 0; max-width: 100%; }
+.split-pane > div { overflow-x: auto; }
