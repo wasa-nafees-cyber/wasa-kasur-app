@@ -3,15 +3,14 @@
    - CDN libraries/fonts: saved copy, refreshed in the background.
    - API calls (the Worker), private files, map tiles are NEVER cached or touched here.
    Bump CACHE_NAME on every release. */
-const CACHE_NAME = 'wasa-pwa-v58-cloudflare';
+const CACHE_NAME = 'wasa-pwa-v59-cloudflare';
 const PAGES = ['./', './officer-app.html', './admin-panel.html', './admin.js', './admin2.js', './admin3.js', './admin4.js', './admin5.js', './admin6.js', './admin7.js', './admin8.js', './admin9.js', './admin10.js', './admin11.js', './admin12.js', './admin13.js', './admin14.js', './admin15.js', './admin16.js', './admin17.js', './admin18.js', './admin19.js', './admin20.js', './admin21.js', './admin22.js', './calls.js', './bill.js', './login-bg-m.jpg', './brand.js', './icon-192.png', './icon-512.png', './pptxgen.bundle.js', './officer-theme.css', './officer-pro.css', './login-bg.jpg', './manifest.json', './polish.css', './stripe.css', './pweye.js', './api.js', './config.js', './theme.css', './theme.js', './manifest.json'];
 const LIBS = [
   'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
-  'https://cdn.jsdelivr.net/npm/chart.js'
+  'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
 ];
 const CDN_HOSTS = ['cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
