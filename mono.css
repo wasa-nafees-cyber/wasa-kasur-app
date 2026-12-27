@@ -1,0 +1,115 @@
+/* =====================================================================================================
+   WASA one theme system (Admin panel + Officer app): black & white, Light / Dark / Same as device, sidebar Black / White.
+   Loaded LAST in both apps. Everything reads the tokens below; status colours (success / warning / error / map data) stay.
+   <html> attributes set by theme.js:  data-theme="dark" (only when dark), data-sidebar="black|white", data-accent="mono"
+   ===================================================================================================== */
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--line:#E4E4E7;--hover:#F4F4F5;--wash:#FFFFFF;
+  --ink:#111113;--ink-2:#3F3F46;--ink-3:#71717A;--hair:#E4E4E7;--hair-2:#D4D4D8;
+  --g25:#FFFFFF;--g50:#FAFAFA;--g100:#F4F4F5;--g200:#E4E4E7;--g300:#D4D4D8;--g400:#A1A1AA;--g500:#71717A;--g600:#52525B;--g700:#3F3F46;--g800:#27272A;--g900:#111113;
+  --p50:#F4F4F5;--p100:#E4E4E7;--p200:#D4D4D8;--p500:#18181B;--p600:#09090B;--p700:#000000;
+  --navy:#0A0A0B;--navy2:#0A0A0B;--mint:#FFFFFF;
+  /* sidebar tokens (Black is the default) */
+  --sbg:#0A0A0B;--sfg:#E4E4E7;--sfg2:#A1A1AA;--sico:#A1A1AA;--shov:rgba(255,255,255,.08);--sact:rgba(255,255,255,.14);--sactfg:#FFFFFF;--sline:rgba(255,255,255,.10);
+  --bar1:#0A0A0B;--bar2:#0A0A0B;--bar-fg:#FFFFFF;--sb:#0A0A0B;
+}
+:root:not([data-theme="dark"]){--bg:#FFFFFF;--card:#FFFFFF;--wash:#FFFFFF;--line:#E4E4E7;--hover:#F4F4F5;--hair:#E4E4E7;--g25:#FFFFFF;--g50:#FAFAFA;--g100:#F4F4F5;--g200:#E4E4E7;--g900:#111113;--g700:#3F3F46;--g500:#71717A}
+:root[data-sidebar="white"]:not([data-theme="dark"]){--sbg:#FFFFFF;--sfg:#27272A;--sfg2:#71717A;--sico:#71717A;--shov:#F4F4F5;--sact:#E4E4E7;--sactfg:#09090B;--sline:#E4E4E7;--bar1:#FFFFFF;--bar2:#FFFFFF;--bar-fg:#111113;--sb:#FFFFFF}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#0A0A0B;--card:#111113;--line:#27272A;--hover:#1C1C1F;--wash:#0A0A0B;--hair:#27272A;--hair-2:#3F3F46;--ink:#F4F4F5;--ink-2:#D4D4D8;--ink-3:#A1A1AA;
+  --g25:#0F0F11;--g50:#131316;--g100:#1C1C1F;--g200:#27272A;--g300:#3F3F46;--g400:#71717A;--g500:#A1A1AA;--g600:#B4B4BC;--g700:#D4D4D8;--g800:#E4E4E7;--g900:#F4F4F5;
+  --p50:#1C1C1F;--p100:#27272A;--p200:#3F3F46;--p500:#E4E4E7;--p600:#FAFAFA;--p700:#FFFFFF;
+  --sbg:#0A0A0B;--sfg:#E4E4E7;--sfg2:#A1A1AA;--sico:#A1A1AA;--shov:rgba(255,255,255,.08);--sact:rgba(255,255,255,.14);--sactfg:#FFFFFF;--sline:rgba(255,255,255,.10);--bar1:#0A0A0B;--bar2:#0A0A0B;--bar-fg:#FFFFFF;--sb:#0A0A0B}
+html,body{background:var(--bg);color:var(--g900)}
+:root[data-theme="dark"] body{background:var(--bg);color:var(--g900)}
+:root:not([data-theme="dark"]) body{background:var(--bg);color:var(--ink)}
+/* buttons: black in light, white in dark (the "mono" accent) */
+.btn-primary,.btn-success{background:var(--p500);border-color:var(--p500);color:#fff}
+:root[data-theme="dark"] .btn-primary,:root[data-theme="dark"] .btn-success{background:#F4F4F5;border-color:#F4F4F5;color:#09090B}
+.btn-primary:hover,.btn-success:hover{background:var(--p600)}
+a{color:inherit}.muted a,.card a:not(.btn){color:var(--g900);text-decoration:underline;text-underline-offset:2px}
+/* inputs / cards / tables / modals / dropdowns follow the tokens in both modes */
+.card,.modal,.modal-box,.sheet,.panel,.menu,.dropdown,.ms-pop,.popover,.table-wrap,.tbl-wrap{background:var(--card);color:var(--g900);border-color:var(--line)}
+input,select,textarea,.input{background:var(--card);color:var(--g900);border-color:var(--g300)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea,:root[data-theme="dark"] .input{background:var(--g25);border-color:var(--g300);color:var(--g900)}
+input::placeholder,textarea::placeholder{color:var(--g400)}
+.tbl th,table th{background:var(--g50);color:var(--g600);border-color:var(--line)}
+.tbl td,table td{border-color:var(--line)}
+.tbl tr:hover td{background:var(--hover)}
+:root[data-theme="dark"] .modal-bg{background:rgba(0,0,0,.72)}
+:root[data-theme="dark"] .leaflet-container{filter:brightness(.82) contrast(1.05)}
+:root[data-theme="dark"] .leaflet-popup-content-wrapper,:root[data-theme="dark"] .leaflet-popup-tip{background:var(--card);color:var(--g900)}
+:root[data-theme="dark"] .leaflet-bar a,:root[data-theme="dark"] .leaflet-control-layers{background:var(--card);color:var(--g900);border-color:var(--line)}
+/* tabs / chips: neutral active state */
+.settabs button.on{color:var(--g900);border-bottom-color:var(--g900)}
+.chip-btn.on,.pill.on{background:var(--g900);color:var(--bg);border-color:var(--g900)}
+.theme-pick button.on{border-color:var(--g900);box-shadow:0 0 0 2px var(--g200);color:var(--g900)}
+.theme-pick .sw{border:1px solid var(--g300)}
+
+/* ================= ADMIN SIDEBAR ================= */
+.sidebar{background:var(--sbg)!important;background-image:none!important;color:var(--sfg);border-right:1px solid var(--sline)}
+.sb-brand{border-bottom:1px solid var(--sline)!important}
+.sb-brand h2,.sb-user .n{color:var(--sactfg)!important}.sb-brand span,.sb-user .r{color:var(--sfg2)!important}
+.sb-label{color:var(--sfg2)!important;opacity:.85}
+.sb-link{color:var(--sfg)!important}.sb-link i{color:var(--sico)!important}
+.sb-link:hover{background:var(--shov)!important;color:var(--sactfg)!important}.sb-link:hover i{color:var(--sactfg)!important}
+.sb-link.active{background:var(--sact)!important;color:var(--sactfg)!important;box-shadow:none!important;font-weight:600}
+.sb-link.active i{color:var(--sactfg)!important}
+.sb-foot{border-top:1px solid var(--sline)!important}
+.sidebar .btn-ghost{color:var(--sfg2)!important}.sidebar .btn-ghost:hover{background:var(--shov)!important;color:var(--sactfg)!important}
+.sb-avatar{background:var(--sact);color:var(--sactfg)}
+.sidebar ::-webkit-scrollbar-thumb{background:var(--sline)}
+.badge-count,.sb-link .count{background:#DC2626;color:#fff}
+
+/* ================= LOGOS: the real WASA emblem, never an emoji ================= */
+#view-login .auth-head .ico,#login-view .login-logo .drop,.sb-brand .logo{background:var(--logo-img,url("icon-192.png")) center/contain no-repeat,#fff!important;font-size:0!important;color:transparent!important;border:1px solid var(--line)!important;box-shadow:none!important;animation:none!important}
+
+/* ================= LOGIN (admin + officer): compact card, one look ================= */
+#login-view,#view-login{background:var(--bg)!important;background-image:none!important;padding:20px 16px!important;overflow-y:auto}
+#login-view{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}
+#view-login.active{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important}
+#login-view .login-card,#view-login .auth-wrap{width:min(100%,380px)!important;max-width:380px!important;min-height:0!important;height:auto!important;flex:0 0 auto!important;margin:0 auto!important;padding:24px!important;
+  background:var(--card)!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 32px -16px rgba(0,0,0,.18)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;display:block!important;color:var(--g900)!important}
+:root[data-theme="dark"] #login-view .login-card,:root[data-theme="dark"] #view-login .auth-wrap{box-shadow:none!important}
+#view-login .auth-head,#login-view .login-logo{text-align:center;margin:0 0 18px!important}
+#view-login .auth-head .ico,#login-view .login-logo .drop{width:64px!important;height:64px!important;margin:0 auto 12px!important;border-radius:16px!important;display:block!important}
+#view-login .auth-head h2,#login-view .login-logo h1{font-size:16px!important;font-weight:600!important;line-height:1.35;margin:0 0 4px!important;color:var(--g900)!important;text-shadow:none!important}
+#view-login .auth-head p,#login-view .login-logo p{font-size:13px!important;color:var(--g500)!important;margin:0!important;text-shadow:none!important}
+#view-login .fg,#login-view .form-row{margin:0 0 12px!important}
+#view-login .fg label,#login-view .form-row label{display:block!important;position:static!important;transform:none!important;margin:0 0 6px!important;font-size:12px!important;font-weight:600!important;color:var(--g600)!important;text-transform:none;letter-spacing:0;text-shadow:none!important}
+#view-login .input,#login-view .input{width:100%;height:42px;padding:0 12px!important;background:var(--card)!important;color:var(--g900)!important;border:1px solid var(--g300)!important;border-radius:10px!important;box-shadow:none!important;font-size:14px!important}
+#view-login .input:focus,#login-view .input:focus{border-color:var(--g900)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--g900) 14%,transparent)!important;outline:0}
+#view-login .btn-primary,#login-view .btn-primary{height:42px;padding:0 16px!important;border-radius:10px!important;font-size:14px!important;font-weight:600!important;background:var(--p500)!important;color:#fff!important;border:1px solid var(--p500)!important;box-shadow:none!important}
+:root[data-theme="dark"] #view-login .btn-primary,:root[data-theme="dark"] #login-view .btn-primary{background:#F4F4F5!important;color:#09090B!important;border-color:#F4F4F5!important}
+#view-login .btn-outline{height:38px;margin-top:8px!important;padding:0 14px!important;border-radius:10px!important;font-size:13px!important;font-weight:500!important;background:transparent!important;color:var(--g700)!important;border:1px solid var(--line)!important}
+#view-login .btn-outline:hover{background:var(--hover)!important;color:var(--g900)!important}
+#view-login .btn-primary{margin-top:4px}
+#view-login .pending-note{margin:0 0 12px}
+#view-login .version-footer,.version-footer{position:static!important;margin:14px 0 0;color:var(--g500)!important;font-size:12px;text-align:center;text-shadow:none!important}
+#view-login .version-footer strong{color:var(--g700)}
+#login-view .err,#view-login .err{color:#DC2626}
+
+/* ================= OFFICER APP: bars follow the sidebar choice ================= */
+.app-header{background:var(--bar1)!important;background-image:none!important;color:var(--bar-fg)!important;border-bottom:1px solid var(--sline)!important}
+.app-header *{color:var(--bar-fg)!important}
+.bottom-nav{background:var(--bar1)!important;background-image:none!important;border-top:1px solid var(--sline)!important}
+.nav-tab{color:var(--sfg2)!important}.nav-tab.active{color:var(--sactfg)!important;background:var(--sact)!important}
+.fab-plus{background:var(--p500)!important;background-image:none!important;color:#fff!important;border-color:var(--bg)!important}
+:root[data-theme="dark"] .fab-plus{background:#F4F4F5!important;color:#09090B!important}
+.dr-head{background:var(--bar1)!important;background-image:none!important;color:var(--bar-fg)!important}
+#view-splash{background:var(--bar1)!important;background-image:none!important}
+.sync-bar{background:var(--g900)!important;background-image:none!important;color:var(--bg)!important}
+:root[data-theme="dark"] .view,:root .view{background:var(--bg)!important}
+.sec-card,.tcard,.card,.stat-card,.result-card,.dr-item,.chip-btn{background:var(--card)!important;color:var(--g900);border-color:var(--line)!important}
+.chip-btn.on{background:var(--g900)!important;color:var(--bg)!important;border-color:var(--g900)!important}
+.btn-primary,.btn-success{background-image:none!important}
+/* older dark rules in polish.css / stripe.css used a blue-grey; make every such surface follow the neutral tokens */
+.topbar{background:var(--card)!important;border-color:var(--line)!important;color:var(--g900)}
+:root[data-theme="dark"] details.msel summary,:root[data-theme="dark"] .msel-box,:root[data-theme="dark"] .msel-box.pop,:root[data-theme="dark"] .ms-head,:root[data-theme="dark"] .input,:root[data-theme="dark"] select{background:var(--g25)!important;border-color:var(--g300)!important;color:var(--g900)!important}
+:root[data-theme="dark"] .msel-box label:hover,:root[data-theme="dark"] details.msel summary:hover{background:var(--hover)!important}
+/* login fields: no decorative icons inside the boxes (they overlapped the text) */
+#view-login #l-phone,#view-login #l-pass,#login-view #l-phone,#login-view #l-pass,#view-login #l-phone:focus,#view-login #l-pass:focus,#login-view #l-phone:focus,#login-view #l-pass:focus{background-image:none!important;background-color:var(--card)!important;padding-left:12px!important}
+#view-login .version-footer{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+input[type=file]{height:auto;padding:5px 8px;font-size:13px;color:var(--g700)}
+input[type=file]::file-selector-button{height:30px;margin-right:10px;padding:0 12px;border:1px solid var(--g300);border-radius:8px;background:var(--card);color:var(--g900);font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--hover)}
