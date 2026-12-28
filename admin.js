@@ -108,7 +108,7 @@ async function goSec(k, force) {
   } catch (e) { if (curSec === k) c.innerHTML = `<div class="card">${emptyBox('⚠️', 'Could not load this page', errMsg(e))}<div style="text-align:center"><button class="btn btn-primary btn-sm" onclick="goSec('${k}',true)">Try again</button></div></div>`; }
 }
 const timers = []; function addTimer(t) { timers.push(t); return t; } function stopTimers() { while (timers.length) clearInterval(timers.pop()); }
-let leaflets = []; function newMap(id, c) { const m = L.map(id).setView(c || [31.12, 74.45], 12); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m); leaflets.push(m); return m; }
+let leaflets = []; function newMap(id, c) { const m = L.map(id).setView(c || [31.12, 74.45], 12); const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m); if (window.WasaGMap) WasaGMap.enhance(m, osm, null); leaflets.push(m); return m; }
 
 /* ------------------------------ auth ------------------------------ */
 async function enter() {
