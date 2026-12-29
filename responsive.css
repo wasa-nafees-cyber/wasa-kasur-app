@@ -1,0 +1,52 @@
+/* WASA responsive layout system (Admin panel). Loaded after mono.css. Natural flow, no zoom tricks, no device-specific sizes. */
+
+/* ---- scrollable tab navigation with arrows (Settings tabs and every .settabs row) ---- */
+.tabnav{position:relative;display:flex;align-items:stretch;margin:0 0 20px;border-bottom:1px solid var(--line);min-width:0}
+.tabnav .settabs{flex:1 1 auto;min-width:0;margin:0!important;border-bottom:0!important;display:flex;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.tabnav .settabs::-webkit-scrollbar{display:none}
+.tabnav .settabs button{flex:0 0 auto;white-space:nowrap;font-size:13px}
+.tn-arrow{flex:0 0 auto;width:30px;display:none;align-items:center;justify-content:center;border:0;background:var(--card);color:var(--g700);cursor:pointer;font-size:14px;z-index:2}
+.tn-arrow:hover{color:var(--g900);background:var(--hover)}
+.tn-arrow:focus-visible{outline:2px solid var(--g900);outline-offset:-2px}
+.tabnav.can-left .tn-l,.tabnav.can-right .tn-r{display:flex}
+.tabnav.can-left .tn-l{box-shadow:8px 0 8px -8px rgba(0,0,0,.25)}.tabnav.can-right .tn-r{box-shadow:-8px 0 8px -8px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){.tabnav .settabs{scroll-behavior:auto}}
+
+/* ---- Consumer Map: summary row + map + Details panel as one layout ---- */
+.cm-sum{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:stretch}
+.cm-sum > *{min-width:0}
+.cm-sum > *:last-child:not(:only-child){grid-column:1/-1;font-size:12px;line-height:1.45;padding:8px 12px}
+.cm-split{grid-template-columns:minmax(0,1fr) minmax(300px,360px)!important;align-items:stretch!important}
+.cm-split > div:first-child{min-width:0;position:relative}
+.cm-split #cm-map{height:clamp(420px,calc(100vh - 300px),780px)!important;width:100%}
+#cm-det{position:relative;padding:0!important;overflow:hidden;min-width:0;min-height:0}
+#cm-det .cmd-wrap{position:absolute;inset:0;display:flex;flex-direction:column;min-height:0}
+#cm-det .cmd-head{flex:0 0 auto;padding:14px 16px 0;background:var(--card);border-bottom:1px solid var(--line)}
+#cm-det .cmd-head h4{margin:0 0 8px!important;font-size:14px;font-weight:600}
+#cm-det .cmd-head .tabnav{margin:0;border-bottom:0}
+#cm-det .cmd-head .settabs{margin:0!important}
+#cm-det .cmd-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 16px 16px;scroll-behavior:smooth;outline:0}
+#cm-det .cmd-body:focus-visible{box-shadow:inset 0 0 0 2px var(--g400)}
+#cm-det .kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:8px 0}
+#cm-det .kv b{flex:0 0 auto;max-width:45%;color:var(--g500);font-weight:500;word-break:break-word}
+#cm-det .kv span{min-width:0;text-align:right;overflow-wrap:anywhere}
+#cm-det .cmd-pad{padding:14px 16px}
+.cmd-fab{position:absolute;right:14px;bottom:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--g900);box-shadow:0 4px 14px -4px rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;cursor:pointer;z-index:5;font-size:14px;transition:transform .15s,opacity .15s}
+.cmd-fab.show{display:flex}.cmd-fab:hover{background:var(--hover)}.cmd-fab:active{transform:scale(.94)}
+.cmd-fab:focus-visible{outline:2px solid var(--g900);outline-offset:2px}
+@media(max-width:1100px){.cm-split{grid-template-columns:minmax(0,1fr) minmax(260px,320px)!important}}
+@media(max-width:900px){
+  .cm-split{grid-template-columns:minmax(0,1fr)!important}
+  .cm-split #cm-map{height:clamp(320px,56vh,560px)!important}
+  #cm-det{overflow:visible}
+  #cm-det .cmd-wrap{position:relative;inset:auto;height:auto;max-height:min(70vh,560px);border:0;overflow:hidden}
+}
+
+/* ---- global safety net: no page-level sideways scroll, tables scroll inside their own box ---- */
+.content,.main{min-width:0}
+.card{min-width:0}
+.card > table,.card > .tbl{max-width:100%}
+.toolbar{flex-wrap:wrap}
+.modal,.modal-box{max-height:calc(100dvh - 32px);overflow:auto}
+.modal .modal-foot,.modal .actions{position:sticky;bottom:0;background:var(--card)}
+.sidebar{overflow:hidden}.sb-nav{overflow-y:auto;min-height:0;flex:1 1 auto}
