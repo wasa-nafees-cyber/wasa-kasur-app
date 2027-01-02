@@ -1,0 +1,23 @@
+/* Officer app: ONE accent-driven bar (top + bottom), proper dark mode, connection strip only when needed */
+:root{--bar1:color-mix(in srgb,var(--p700) 62%,#050d17);--bar2:color-mix(in srgb,var(--p600) 78%,#050d17)}
+:root[data-accent="mono"]{--bar1:#111114;--bar2:#26262B}
+:root[data-accent="blue"]{--bar1:#0F2A4F;--bar2:#17407A}
+.view{background:var(--bg)!important}
+#view-splash{background:linear-gradient(160deg,var(--bar1),var(--bar2))!important}
+#view-login{background:linear-gradient(180deg,rgba(4,18,31,.30),rgba(4,18,31,.10) 60%,rgba(4,18,31,.35)),url("login-bg.jpg") center/cover no-repeat,#0b2236!important}
+.app-header{background:linear-gradient(135deg,var(--bar1),var(--bar2))!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px -10px rgba(0,0,0,.6)}
+.app-header *{color:#fff}.app-header .hdr-av{border:2px solid rgba(255,255,255,.7)}
+.dr-head{background:linear-gradient(135deg,var(--bar1),var(--bar2))!important}
+.bottom-nav{background:linear-gradient(180deg,var(--bar2),var(--bar1))!important;border:0!important}
+.nav-tab{color:rgba(255,255,255,.62)!important}.nav-tab.active{color:#fff!important;background:rgba(255,255,255,.14);border-radius:14px}
+.fab-plus{background:linear-gradient(135deg,var(--p500),var(--p700))!important;border:3px solid #fff}
+/* connection strip: hidden while online and nothing waits */
+.sync-bar{display:none!important;background:linear-gradient(90deg,var(--bar1),var(--bar2))!important}
+.sync-bar.show{display:flex!important}.sync-bar.offline{background:linear-gradient(90deg,#92400E,#B45309)!important}
+.sync-bar .pill:empty{display:none}
+/* dark mode: every surface follows the theme */
+:root[data-theme="dark"] .view,:root[data-theme="dark"] body{background:var(--bg)!important;color:var(--g900)}
+:root[data-theme="dark"] .chip-btn,:root[data-theme="dark"] .sec-card,:root[data-theme="dark"] .card,:root[data-theme="dark"] .tcard,:root[data-theme="dark"] .stat-card{background:var(--card)!important;border-color:var(--line)!important;color:var(--g900)}
+:root[data-theme="dark"] .chip-btn.on{background:var(--p500)!important;color:#fff!important}
+:root[data-theme="dark"] .sec-title,:root[data-theme="dark"] h2,:root[data-theme="dark"] h3,:root[data-theme="dark"] .sec-lbl{color:var(--g900)}
+:root[data-theme="dark"] #view-login .auth-wrap{color:#fff}
