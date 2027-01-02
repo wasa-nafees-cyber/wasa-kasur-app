@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Check your water bill</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--text:#111827;--muted:#5b6475;--line:#d9deea;--brand:#2563eb;--on-brand:#fff;--bad-bg:#fdecec;--bad:#8a1c1c;--good:#0b6b3a}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9aa4b2;--line:#2b3340;--brand:#4c8dff;--on-brand:#fff;--bad-bg:#3a1515;--bad:#ffb4b4;--good:#5fd38d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:460px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h1{font-size:1.25rem;margin:0 0 2px}p.s{margin:0 0 14px;color:var(--muted);font-size:.9rem}
+label{display:block;font-size:.85rem;color:var(--muted);margin:12px 0 4px}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem}
+button{width:100%;margin-top:16px;padding:13px;border:0;border-radius:10px;background:var(--brand);color:var(--on-brand);font-size:1rem;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}.err{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--bad-bg);color:var(--bad);font-size:.9rem}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.row b{color:var(--muted);font-weight:500}.row span{text-align:right;word-break:break-word}
+.big{font-size:1.4rem;font-weight:700}.or{text-align:center;color:var(--muted);font-size:.8rem;margin:8px 0 0}.note{color:var(--muted);font-size:.78rem;margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="card" id="box">
+    <h1 id="ttl">Check your water bill</h1>
+    <p class="s" id="sub">Enter your consumer number and the phone number or CNIC registered with WASA.</p>
+    <form id="f" novalidate>
+      <label for="no">Consumer number</label><input id="no" inputmode="numeric" autocomplete="off" maxlength="40" required>
+      <label for="ph">Phone number (03xx xxxxxxx)</label><input id="ph" inputmode="tel" autocomplete="off" maxlength="20">
+      <div class="or">or</div>
+      <label for="cn">CNIC (13 digits)</label><input id="cn" inputmode="numeric" autocomplete="off" maxlength="20">
+      <div id="ts" style="margin-top:12px"></div>
+      <button id="go" type="submit">Show my bill</button>
+    </form>
+    <div id="msg" role="alert"></div>
+    <div id="out" hidden></div>
+    <p class="note">Your details are only used to find your bill and are not stored on this page.</p>
+  </div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+  const API=(window.WASA_CONFIG&&WASA_CONFIG.API_BASE)||''; const D=new URLSearchParams(location.search).get('d')||'';
+  const $=(i)=>document.getElementById(i); let tsToken='';
+  const esc=(v)=>String(v==null?'':v).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const rs=(n)=>n==null?'-':'Rs '+Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
+  const say=(t)=>{ $('msg').innerHTML=t?'<div class="err">'+esc(t)+'</div>':''; };
+  async function call(path,opt){ const r=await fetch(API+path,opt); let j={}; try{j=await r.json();}catch(_){} if(!r.ok) throw new Error((j&&j.error)||'Something went wrong. Please try again.'); return j; }
+  (async()=>{
+    try{
+      const c=await call('/api/public/bill-config?d='+encodeURIComponent(D));
+      if(!c.enabled){ $('f').hidden=true; $('sub').textContent='Online bill is not available right now. Please contact the WASA office.'; return; }
+      $('ttl').textContent=(/^\s*wasa\b/i.test(c.district)?c.district:'WASA '+c.district)+' - your bill';
+      if(c.siteKey){ window.__tsDone=(t)=>{tsToken=t;}; const s=document.createElement('script'); s.src='https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async=true; s.onload=()=>{ try{ turnstile.render('#ts',{sitekey:c.siteKey,callback:(t)=>{tsToken=t;},'expired-callback':()=>{tsToken='';}}); }catch(_){} }; document.head.appendChild(s); }
+    }catch(e){ $('f').hidden=true; say('Could not load. Please check your internet and try again.'); }
+  })();
+  $('f').addEventListener('submit',async(ev)=>{
+    ev.preventDefault(); say(''); $('out').hidden=true; const b=$('go'); b.disabled=true;
+    try{
+      const j=await call('/api/public/bill',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({district:D,consumerNo:$('no').value.trim(),phone:$('ph').value,cnic:$('cn').value,turnstile:tsToken})});
+      const x=j.bill; const rows=[['Consumer No',x.consumerNo],['Name',x.name],['Address',x.address],['Period',x.period],['Billed',rs(x.billed)],['Paid',rs(x.paid)]].filter(r=>r[1]!==''&&r[1]!=null);
+      $('out').innerHTML='<h1 style="margin-top:16px">Your bill</h1>'+rows.map(r=>'<div class="row"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></div>').join('')+'<div class="row"><b>Balance to pay</b><span class="big">'+esc(rs(x.balance))+'</span></div>'+(x.asOf?'<p class="note">Updated: '+esc(new Date(x.asOf).toLocaleDateString())+'. A payment made in the last few days may not be shown yet.</p>':'');
+      $('out').hidden=false; $('f').hidden=true; $('sub').hidden=true;
+    }catch(e){ say(e.message); try{ if(window.turnstile) turnstile.reset(); tsToken=''; }catch(_){} }
+    b.disabled=false;
+  });
+})();
+</script>
+</body>
+</html>
